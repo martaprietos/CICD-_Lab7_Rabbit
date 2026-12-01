@@ -26,3 +26,19 @@ RabbitMQ returned the unacknowledged message to the queue so the other worker an
 
 ### In your own words, what does an event loop do while an async function is awaiting a network operation?
 It lets other tasks run while waiting for a response rather than block the whole app
+
+# Lab 8
+### What is the difference between two consumers sharing one queue and two subscriber queues bound to a fanout exchange?
+Two consumers sharing one queue split the messages between them. Two subscriber queues each receive a copy of every message.
+
+### When Analytics was stopped, what happened to its Ready count and to Notification processing?
+Analytics' Ready count increased because messages were waiting in the queue. Notification kept processing indeptendently
+
+### What is the difference between order.* and order.#? Give an example that matches one but not the other.
+order.* matches exactly one word after order. order.# matches 0 or more words. order.created.email matches order.# but not order.*
+
+### Why did the event_listener.py program work for different queues without new Python code?
+Because the queue name and connection settings can be configured outside the code, letting the same code to listen to different queues.
+
+### What is a poison message, and why does dead lettering require a configured route?
+A poison message is a message that repeatedly fails processing. Dead lettering needs an exchange and routing key so RabbitMQ knows where to send the failed message.
